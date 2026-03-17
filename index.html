@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family: "Arial", sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+    margin:0;
+    padding:0;
+}
+
+h1{
+    margin-top:40px;
+}
+
+#game{
+    margin-top:30px;
+}
+
+button{
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#result{
+    margin-top:40px;
+    font-size:28px;
+}
+
+.card{
+    margin:20px auto;
+    width:200px;
+    height:260px;
+    border-radius:15px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:bold;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.star3{ background:#888; }
+.star4{ background:#4CAF50; }
+.star5{ background:#2196F3; }
+.star6{ background:linear-gradient(45deg,gold,orange); color:black; }
+
+#history{
+    margin-top:30px;
+    max-width:400px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.history-item{
+    padding:5px;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 ガチャゲーム</h1>
+
+<div id="game">
+
+<button onclick="drawGacha()">ガチャを引く</button>
+
+<div id="result"></div>
+
+<div id="history">
+<h3>履歴</h3>
+<div id="historyList"></div>
+</div>
+
+</div>
+
+<script>
+
+const characters = [
+{name:"スライム", rarity:3},
+{name:"ゴブリン", rarity:3},
+{name:"兵士", rarity:4},
+{name:"魔法使い", rarity:4},
+{name:"ドラゴンナイト", rarity:5},
+{name:"大魔導士", rarity:5},
+{name:"伝説の勇者", rarity:6}
+];
+
+function getRandom(){
+    const r = Math.random();
+
+    if(r < 0.60) return 3;
+    if(r < 0.85) return 4;
+    if(r < 0.97) return 5;
+    return 6;
+}
+
+function drawGacha(){
+
+    const rarity = getRandom();
+
+    const pool = characters.filter(c=>c.rarity===rarity);
+    const char = pool[Math.floor(Math.random()*pool.length)];
+
+    const resultDiv = document.getElementById("result");
+
+    resultDiv.innerHTML =
+    `<div class="card star${rarity}">
+        ★${rarity}<br>${char.name}
+     </div>`;
+
+    addHistory(char.name,rarity);
+}
+
+function addHistory(name,rarity){
+
+    const list = document.getElementById("historyList");
+
+    const item = document.createElement("div");
+    item.className="history-item";
+    item.textContent=`★${rarity} ${name}`;
+
+    list.prepend(item);
+}
+
+</script>
+
+</body>
+</html>
